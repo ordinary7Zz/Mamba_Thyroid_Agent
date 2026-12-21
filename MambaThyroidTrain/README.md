@@ -33,9 +33,17 @@ AutoGluon + SHAP 已迁入 **[`pyradiomics_autogluon/`](pyradiomics_autogluon/)*
 | `requirements-mamba-minimal.txt` | **已有 thyroid_infer** 时只补 Mamba 训练 |
 | `requirements-ref/*` | 完整 freeze / conda 原文 |
 
+本机训练 / 推理统一使用 conda 环境 **`mamba_thyroid`**：
+
 ```bash
-# 1) 自行安装 torch / torchvision（不要指望 requirements 帮你装或锁版本）
-# 2)
+source ~/miniconda3/bin/activate
+conda activate /mnt/wangbd8/workspace/envs/mamba_thyroid
+```
+
+该环境已含 torch 2.6+cu118。若需补依赖：
+
+```bash
+# requirements 不安装、不覆盖 torch
 cd MambaThyroidTrain
 pip install -r requirements.txt
 pip install -e ../MambaThyroid --no-deps
@@ -70,8 +78,9 @@ pip install -e ../MambaThyroid --no-deps
 **推荐入口**（全路径在脚本内改）：
 
 ```bash
+conda activate /mnt/wangbd8/workspace/envs/mamba_thyroid
 cd MambaThyroidTrain
-bash scripts/new_train_multitask_mambana_dataset_1.sh
+bash scripts/train_mambana_sample.sh
 ```
 
 默认 **联合 seg+bm**；要 GA-MTL 在 shell 里取消注释 `--task_schedule seg,bm`。可选 `--pretrained_encoder /path/to/mamba_sr/net_g.pth`。
@@ -79,10 +88,12 @@ bash scripts/new_train_multitask_mambana_dataset_1.sh
 **短命令示例**：
 
 ```bash
+conda activate /mnt/wangbd8/workspace/envs/mamba_thyroid
+cd MambaThyroidTrain
 python train_multitask.py \
   --train_image_path .../images/ --train_mask_path .../masks/ --train_label_path ...json \
   --test_dataset_names TN3K --test_image_paths ... --test_mask_paths ... --test_label_paths ... \
-  --epoch 50 --export ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
+  --epoch 50
 ```
 
 预处理：**Resize + ToTensor [0,1]** + train 翻转（与推理 `mamba_normalize: true` 一致）。

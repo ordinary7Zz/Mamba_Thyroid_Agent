@@ -37,11 +37,18 @@ MambaThyroid/
 
 ## 安装与运行
 
+先激活本机 conda 环境 `mamba_thyroid`：
+
 ```bash
+source ~/miniconda3/bin/activate
+conda activate /mnt/wangbd8/workspace/envs/mamba_thyroid
 cd MambaThyroid
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
+```
+
+该环境已可跑推理。若需按仓库重装本包（不覆盖 torch）：
+
+```bash
+pip install -e . --no-deps
 ```
 
 **单图推理（仅 Mamba 双任务）**
@@ -60,8 +67,8 @@ python run_pipeline.py --config config/config_test.yaml
 **训练双任务**（独立目录，非本包运行时依赖）
 
 ```bash
+conda activate /mnt/wangbd8/workspace/envs/mamba_thyroid
 cd ../MambaThyroidTrain
-pip install -r requirements.txt && pip install -e ../MambaThyroid
 python train_multitask.py --image-dir ... --mask-dir ... --label-file ...
 ```
 

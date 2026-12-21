@@ -9,6 +9,29 @@
 
 ---
 
+## 环境
+
+推理、级联和训练都使用本机 conda 环境 **`mamba_thyroid`**（Python 3.11，torch 2.6 + CUDA 11.8）。先激活，再执行后面的命令：
+
+```bash
+source ~/miniconda3/bin/activate
+conda activate /mnt/wangbd8/workspace/envs/mamba_thyroid
+
+# 确认
+which python
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+该环境已包含 torch。`requirements.txt` 不会安装或覆盖 torch。若需补依赖：
+
+```bash
+cd MambaThyroidTrain
+pip install -r requirements.txt
+pip install -e ../MambaThyroid --no-deps
+```
+
+---
+
 ## 仓库布局
 
 | 路径 | 角色 |
@@ -25,10 +48,10 @@
 
 ## 快速开始
 
+先激活 `mamba_thyroid`（见上一节），再运行：
+
 ```bash
 cd MambaThyroid
-pip install -r requirements.txt
-pip install -e .
 
 # 双任务单图推理
 python scripts/run_infer.py --image /path/to/us.png --checkpoint /path/to/mambana.pth
@@ -37,11 +60,12 @@ python scripts/run_infer.py --image /path/to/us.png --checkpoint /path/to/mamban
 python run_pipeline.py --config config/config_test.yaml
 ```
 
-**训练**（独立目录：自行安装 `torch`，再 `pip install -r requirements.txt`，`pip install -e ../MambaThyroid --no-deps`）：
+**训练**（独立目录 `MambaThyroidTrain/`）：
 
 ```bash
 cd MambaThyroidTrain
-pip install -r requirements.txt && pip install -e ../MambaThyroid
+bash scripts/train_mambana_sample.sh
+# 或
 python train_multitask.py --output output/checkpoints
 
 # AutoGluon 裁判 / 专家：见 MambaThyroidTrain/pyradiomics_autogluon/README.md
