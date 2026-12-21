@@ -1,0 +1,10 @@
+# 已有环境且 torch 已自备时，只补 Mamba 训练依赖：
+#   pip install -r requirements-mamba-minimal.txt
+#   pip install -e ../MambaThyroid --no-deps
+
+-r requirements-mamba-runtime.txt
+tensorboardX>=2.6
+scikit-learn>=1.2
+pandas>=2.0
+packaging>=23.0
+setuptools>=61

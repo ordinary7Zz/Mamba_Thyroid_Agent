@@ -1,11 +1,14 @@
-# Run from MambaThyroidTrain/pyradiomics_autogluon (see README.md)
-pandas>=2.0
-numpy>=1.23
-pillow>=9.0
-SimpleITK>=2.2
-pyradiomics>=3.0
-autogluon.tabular>=1.0
-scikit-learn>=1.2
-matplotlib>=3.7
-shap>=0.44
-opencv-python-headless>=4.5
+# 仅在本子目录单独建 venv 时使用
+# 与 thyroid_infer 对齐的 pin 见上级 requirements-thyroid-infer.txt
+
+pandas==2.3.3
+numpy==2.4.6
+pillow==12.2.0
+SimpleITK==2.5.5
+pyradiomics==3.0.1
+autogluon.tabular==1.4.0
+scikit-learn==1.7.2
+joblib==1.5.3
+matplotlib==3.10.9
+shap==0.51.0
+PyYAML==6.0.3

@@ -1,0 +1,20 @@
+# MambaNA / mamba_ssm 运行时（参考 workspace/MambaIRv2/requirements.txt conda 导出）
+#
+# 原导出环境：Python 3.8，pytorch 2.0.1 + CUDA 11.7，causal-conv1d 1.0.0，mamba-ssm 1.0.1
+# 请先自行安装好 torch/torchvision，再装下面各项；版本不兼容时需按
+# https://github.com/state-spaces/mamba 选择与当前 torch/CUDA 匹配的 wheel。
+#
+# 完整 conda 列表见：requirements-ref/mambairv2-conda-export.txt
+
+einops==0.7.0
+causal-conv1d==1.0.0
+mamba-ssm==1.0.1
+
+# 与 MambaIRv2 同源、mambathyroid 常用（若已由 requirements-thyroid-infer 安装可忽略重复）
+# opencv-python==4.9.0.80
+# numpy==1.24.3
+# scipy==1.10.1
+# Pillow==10.0.1
+# PyYAML==6.0.1
+# tqdm==4.66.1
+# matplotlib==3.7.4

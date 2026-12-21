@@ -37,7 +37,7 @@ python scripts/run_infer.py --image /path/to/us.png --checkpoint /path/to/mamban
 python run_pipeline.py --config config/config_test.yaml
 ```
 
-**训练**（独立目录，需先装好 `torch` 与 CUDA 版 `mamba-ssm` 后再 `pip install -e ../MambaThyroid`）：
+**训练**（独立目录：自行安装 `torch`，再 `pip install -r requirements.txt`，`pip install -e ../MambaThyroid --no-deps`）：
 
 ```bash
 cd MambaThyroidTrain

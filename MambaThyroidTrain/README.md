@@ -18,13 +18,32 @@ AutoGluon + SHAP 已迁入 **[`pyradiomics_autogluon/`](pyradiomics_autogluon/)*
 
 ## 安装
 
+依赖按本机两套**已跑通参考**合成（见 [`requirements-ref/README.md`](requirements-ref/README.md)）：
+
+| 参考 | 内容 |
+|------|------|
+| `workspace/envs/thyroid_infer` | 级联、AutoGluon、pyradiomics、torch **2.6+cu118** |
+| `workspace/MambaIRv2/requirements.txt` | `mamba-ssm` / `causal-conv1d` / `einops` |
+
+| 文件 | 用途 |
+|------|------|
+| **`requirements.txt`** | `-r thyroid-infer` + `-r mamba-runtime` + `tensorboardX`（**不含 torch**） |
+| `requirements-thyroid-infer.txt` | 从 thyroid_infer 摘取的核心 pin |
+| `requirements-mamba-runtime.txt` | 从 MambaIRv2 导出的 Mamba 栈 |
+| `requirements-mamba-minimal.txt` | **已有 thyroid_infer** 时只补 Mamba 训练 |
+| `requirements-ref/*` | 完整 freeze / conda 原文 |
+
 ```bash
+# 1) 自行安装 torch / torchvision（不要指望 requirements 帮你装或锁版本）
+# 2)
 cd MambaThyroidTrain
-python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e ../MambaThyroid
-# 可选 NAT2D：pip install natten
+pip install -e ../MambaThyroid --no-deps
 ```
+
+已有 **thyroid_infer** 且 torch 已就绪时：`pip install -r requirements-mamba-minimal.txt` + 上一步 `--no-deps`。
+
+`mamba-ssm` 需在 **torch 已装好** 后再装；版本与 CUDA 不匹配时查官方 wheel，勿为迁就 mamba 降级已有 torch/numpy。
 
 ## 数据布局
 
@@ -76,7 +95,12 @@ MambaThyroidTrain/
 ├── dataset.py / labels.py
 ├── configs/
 ├── pyradiomics_autogluon/   # B: binary_class + shap_analyze（见 MANIFEST.md）
-└── requirements.txt         # 仅 A；B 见 pyradiomics_autogluon/requirements.txt
+├── requirements.txt
+├── requirements-thyroid-infer.txt
+├── requirements-mamba-runtime.txt
+├── requirements-mamba-minimal.txt
+├── requirements-ref/
+└── pyradiomics_autogluon/requirements.txt
 ```
 
 MambaNA **超分**预训练仍在 `MambaThyroid/mamba_sr/`（BasicSR），可按需 load encoder 权重（`strict=False`，NAT/MSCA 开关需一致）。

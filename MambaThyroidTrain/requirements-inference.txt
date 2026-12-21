@@ -1,0 +1,6 @@
+# 已包含在 requirements-thyroid-infer.txt（openai/timm/transformers/open_clip）
+# 保留本文件仅为文档兼容；额外专家依赖见 MambaThyroid/requirements.txt 注释
+
+# segmentation-models-pytorch
+# albumentations
+# natten  # MambaNA NAT2D，与训练配置一致时安装

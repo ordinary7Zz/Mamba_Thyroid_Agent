@@ -1,0 +1,2 @@
+# 与 requirements.txt 等价（AutoGluon 已含于 requirements-thyroid-infer.txt）
+-r requirements.txt
