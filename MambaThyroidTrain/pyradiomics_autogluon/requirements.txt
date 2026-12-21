@@ -1,0 +1,11 @@
+# Run from MambaThyroidTrain/pyradiomics_autogluon (see README.md)
+pandas>=2.0
+numpy>=1.23
+pillow>=9.0
+SimpleITK>=2.2
+pyradiomics>=3.0
+autogluon.tabular>=1.0
+scikit-learn>=1.2
+matplotlib>=3.7
+shap>=0.44
+opencv-python-headless>=4.5

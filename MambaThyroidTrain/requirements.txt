@@ -1,0 +1,11 @@
+# Install MambaThyroid package separately: pip install -e ../MambaThyroid
+torch>=2.0
+torchvision>=0.13
+numpy>=1.21
+opencv-python-headless>=4.5
+Pillow>=9.0
+PyYAML>=6.0
+tqdm>=4.64
+scipy>=1.10
+scikit-learn>=1.2
+tensorboardX>=2.6

@@ -1,6 +1,6 @@
 # MambaThyroid
 
-**本仓库唯一主工程**：代码架构均在此目录；仓库根下的 `MambaNA/`、`ThyroidCascadeAgent/` 仅供参考，不作为运行依赖。数据权重使用上级 `../data/`（见根目录 [`data/README.md`](../data/README.md)）。
+**推理与级联主工程**（训练见同级 [`MambaThyroidTrain/`](../MambaThyroidTrain/)）。仓库根下 `MambaNA/`、`ThyroidCascadeAgent/` 仅供参考。数据权重使用 `../data/`（见 [`data/README.md`](../data/README.md)）。
 
 ## 目录地图
 
@@ -20,7 +20,7 @@ MambaThyroid/
 ├── config/                    # 队列与 revision 配置
 ├── scripts/                   # revision / 批量实验脚本
 ├── tests/
-├── train/                     # Mamba 双任务训练
+├── train/                     # 指向 ../MambaThyroidTrain（训练已迁出）
 ├── run_pipeline.py            # 级联入口
 ├── run_seg.py / run_cls.py
 └── requirements.txt
@@ -57,10 +57,12 @@ export DASHSCOPE_API_KEY=...   # 若 enable_agent: true
 python run_pipeline.py --config config/config_test.yaml
 ```
 
-**训练双任务**
+**训练双任务**（独立目录，非本包运行时依赖）
 
 ```bash
-python train/train_multitask.py --output output/checkpoints
+cd ../MambaThyroidTrain
+pip install -r requirements.txt && pip install -e ../MambaThyroid
+python train_multitask.py --image-dir ... --mask-dir ... --label-file ...
 ```
 
 **MambaNA 超分（使用内嵌 `mamba_sr/`）**

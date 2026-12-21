@@ -1,0 +1,8 @@
+# Example paths (relative to MambaThyroidTrain/). Copy and adjust filenames.
+image_dir: ../data/ThyroidAgent/train_val_test/TN3K/train/images
+mask_dir: ../data/ThyroidAgent/train_val_test/TN3K/train/masks
+label_file: ../data/ThyroidAgent/train_val_test/TN3K/train/TN3K_train_label.json
+label_key: malignancy
+img_size: 224
+embed_dim: 48
+export: ../data/MambaThyroid/weights/TN3K/mambana_multitask.pth
