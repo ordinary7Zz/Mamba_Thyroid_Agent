@@ -11,6 +11,7 @@ from PIL import Image
 from torchvision import transforms
 
 from mambathyroid.models import MambaNA_UNet_MULTITASK
+from mambathyroid.models.factory_kwargs import build_multitask_init_kwargs
 
 from .base_model import BaseClassificationModel, ClsModelOutput
 from .model_factory import register_cls_model
@@ -31,6 +32,8 @@ class MambaNAMultitaskClassificationModel(BaseClassificationModel):
         embed_dim: int = 48,
         input_size: tuple[int, int] = (224, 224),
         img_size: int | None = None,
+        attention_block: str | None = None,
+        channel_attention: str | None = None,
         device: str = "cuda",
         **kwargs,
     ):
@@ -45,6 +48,14 @@ class MambaNAMultitaskClassificationModel(BaseClassificationModel):
         self.embed_dim = embed_dim
         self.input_size = input_size
         self.mamba_img_size = img_size or input_size[0]
+        self._multitask_kw = build_multitask_init_kwargs(
+            img_size=self.mamba_img_size,
+            embed_dim=embed_dim,
+            use_dilation=use_dilation,
+            attention_block=attention_block,
+            channel_attention=channel_attention,
+            extra=kwargs,
+        )
         self.class_names = TIRADS_CLASS_NAMES if use_tirads else BINARY_CLASS_NAMES
         if mamba_normalize:
             self.transform = transforms.Compose([
@@ -67,11 +78,7 @@ class MambaNAMultitaskClassificationModel(BaseClassificationModel):
         path = Path(self.model_path)
         if not path.exists():
             raise FileNotFoundError(f"权重文件不存在: {path}")
-        self.model = MambaNA_UNet_MULTITASK(
-            img_size=self.mamba_img_size,
-            embed_dim=self.embed_dim,
-            use_dilation=self.use_dilation,
-        )
+        self.model = MambaNA_UNet_MULTITASK(**self._multitask_kw)
         checkpoint = torch.load(path, map_location=self.device)
         state_dict = (
             checkpoint.get("model_state_dict", checkpoint.get("state_dict", checkpoint))

@@ -3,16 +3,19 @@
 Joint multitask training entry (skeleton).
 
 Data layout should match ../data/ThyroidAgent/train_val_test/ (image + mask + label JSON).
-Install: pip install -e ../MambaNA && pip install -e .
+Install: pip install -e .
 """
 
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+
 import torch
 import torch.nn.functional as F
 
 from mambathyroid import MambaNA_UNet_MULTITASK
+from mambathyroid.models.factory_kwargs import build_multitask_init_kwargs
 
 
 def dice_loss(logits: torch.Tensor, target: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
@@ -30,9 +33,21 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("output/checkpoints"))
     parser.add_argument("--embed-dim", type=int, default=48)
     parser.add_argument("--img-size", type=int, default=224)
+    parser.add_argument(
+        "--attention-block",
+        default=None,
+        help="None | Swin | NAT2D (NAT2D needs natten)",
+    )
+    parser.add_argument("--channel-attention", default=None, help="None | MSCA")
     args = parser.parse_args()
 
-    model = MambaNA_UNet_MULTITASK(img_size=args.img_size, embed_dim=args.embed_dim).to(args.device)
+    mt_kw = build_multitask_init_kwargs(
+        img_size=args.img_size,
+        embed_dim=args.embed_dim,
+        attention_block=args.attention_block,
+        channel_attention=args.channel_attention,
+    )
+    model = MambaNA_UNet_MULTITASK(**mt_kw).to(args.device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
 
     # TODO: replace with ThyroidDataset (images, masks, malignancy labels)
