@@ -1,0 +1,63 @@
+# DDTI 分割 valid（n≈95）。拟合 B3 learned 前请先跑 Phase 1–2：
+#   python run_pipeline.py --config config/revision/validation/ddti_seg.yaml
+shared:
+  agent_llm:
+    api_key_env: DASHSCOPE_API_KEY
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    model_name: qwen3.8-omni-flash
+    temperature: 0.3
+    max_tokens: 768
+    enable_thinking: false
+segmentation:
+  models:
+  - type: dinov3_unet
+    name: all_datasets
+    model_path: ../data/Segmentation_Agent/weights/all_datasets/dino_unet_train_all_datasets_epoch_40.pth
+    input_size: [224, 224]
+    threshold: 0.5
+  - type: dinov3_unet
+    name: TN3K
+    model_path: ../data/Segmentation_Agent/weights/TN3K/dino_unet_train_TN3K_epoch_50.pth
+    input_size: [224, 224]
+    threshold: 0.5
+  - type: dinov3_unet
+    name: ThyroidXL
+    model_path: ../data/Segmentation_Agent/weights/ThyroidXL/dino_unet_train_ThyroidXL_epoch_50.pth
+    input_size: [224, 224]
+    threshold: 0.5
+  - type: dinov3_unet
+    name: PKTN_comprehensive
+    model_path: ../data/Segmentation_Agent/weights/PKTN_comprehensive/dino_unet_train_PKTN_comprehensive_epoch_50.pth
+    input_size: [224, 224]
+    threshold: 0.5
+  - type: dinov3_unet
+    name: TN5K
+    model_path: ../data/Segmentation_Agent/weights/TN5K/dino_unet_train_TN5K_epoch_50.pth
+    input_size: [224, 224]
+    threshold: 0.5
+  agent:
+    enable_agent: false
+    routing_mode: static_rule
+classification:
+  models: []
+  agent:
+    enable_agent: false
+radiomics_judge:
+  enabled: false
+pipeline:
+  preload_workers: 4
+  run_segmentation: true
+  run_classification: false
+  data:
+    image_input: ../data/ThyroidAgent/train_val_test/DDTI/valid/images
+    gt_mask_dir: ../data/ThyroidAgent/train_val_test/DDTI/valid/masks
+    label_file: ''
+    label_key: malignancy
+    device_info:
+    - GE Logiq E9
+    start_index: 0
+    max_images: null
+  log_routing: true
+  routing_log_include_prompts: false
+  output:
+    output_dir: output/validation/_parts/ddti_seg

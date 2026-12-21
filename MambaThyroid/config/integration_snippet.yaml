@@ -1,0 +1,22 @@
+# Merge pipeline.data / radiomics_judge from Thyroid config_test.yaml as needed.
+# Run: python scripts/run_cascade.py --config config/integration_snippet.yaml
+
+segmentation:
+  models:
+    - type: mambana_unet
+      name: mambana_all_datasets
+      model_path: ../data/MambaThyroid/weights/mambana_multitask_last.pth
+      input_size: [224, 224]
+      threshold: 0.5
+      # MambaNA-style input (ToTensor only, no ImageNet norm) — set true in model wrapper
+      mamba_normalize: true
+
+classification:
+  models:
+    - type: mambana_unet_multitask
+      name: mambana_all_datasets
+      model_path: ../data/MambaThyroid/weights/mambana_multitask_last.pth
+      use_tirads: false
+      input_size: [224, 224]
+      mamba_normalize: true
+      voting_weight: 0.0  # fill after validation AUROC

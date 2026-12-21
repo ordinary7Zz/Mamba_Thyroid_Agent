@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+.env
+*.key
+
+*.pth
+*.pt
+*.ckpt
+
+experiments/
+results/
+tb_logger/
+output/
+AutogluonModels/
+
+.DS_Store
+
+# Local data & weights (keep template README only)
+data/**
+!data/README.md

@@ -1,0 +1,23 @@
+# training outputs
+experiments/
+results/
+tb_logger/
+
+# weights (copy manually when needed)
+*.pth
+*.pt
+*.ckpt
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+*.log
+*.zip
+*.tar
+*.gz
+
+.DS_Store
+*.swp
+*.swo
