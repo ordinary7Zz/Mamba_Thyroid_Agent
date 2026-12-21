@@ -36,7 +36,7 @@ def build_seg_model(cfg: dict) -> BaseSegmentationModel:
     Raises:
         ValueError: type 未注册。
     """
-    type_name = cfg.get("type", "dinov3_unet")
+    type_name = cfg.get("type", "mambana_unet")
     if type_name not in SEG_MODEL_REGISTRY:
         available = list(SEG_MODEL_REGISTRY.keys())
         raise ValueError(f"未知的分割模型类型: '{type_name}'. 可用: {available}")

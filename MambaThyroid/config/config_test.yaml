@@ -1,7 +1,7 @@
 # ThyroidCascadeAgent 统一配置
 # API key 从环境变量 DASHSCOPE_API_KEY 读取，不在此处硬编码
 # 模型通过 type 字段驱动工厂创建，新增模型只需加 type + 写子类
-# 本文件为轻量测试：仅 DINO 分割/分类 + radiomics 裁判（其余专家已注释）
+# 轻量测试：主专家 mambana + 可选 MedSigLIP 等（其余专家可注释）
 
 # ===== 共享段 =====
 shared:
@@ -15,11 +15,13 @@ shared:
 # ===== 分割段 =====
 segmentation:
   models:
-    - type: "dinov3_unet"
+    - type: "mambana_unet"
       name: "all_datasets"
-      model_path: "../data/my_Thyroid_Infer/infer_dinov3_unet/checkpoints/Nodule/dino_unet_train_dataset_4_epoch_50.pth"
+      model_path: "../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth"
       input_size: [224, 224]
       threshold: 0.5
+      mamba_normalize: true
+      embed_dim: 48
     # ===== TransUNet =====
     - type: "transunet"
       name: "transunet_all_datasets"
@@ -74,11 +76,13 @@ segmentation:
 # ===== 分类段 =====
 classification:
   models:
-    - type: "dinov3_unet_multitask"
+    - type: "mambana_unet_multitask"
       name: "all_datasets"
-      model_path: "../data/my_Thyroid_Infer/infer_dinov3_unet_multitask/checkpoints/BM_2cls/dino_unet_gamtl_train_multitask_dataset_3_epoch_50.pth"
+      model_path: "../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth"
       use_tirads: false
-      voting_weight: 0.9123         # 验证集 AUROC（加权软投票权重）
+      mamba_normalize: true
+      embed_dim: 48
+      voting_weight: 1.0
     # ===== MedSigLIP (SigLIP ViT 分类) =====
     - type: "medsiglip"
       name: "medsiglip_binary"

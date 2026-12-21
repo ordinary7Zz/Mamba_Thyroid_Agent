@@ -25,9 +25,9 @@ segmentation:
       threshold: 0.5
 classification:
   models:
-  - type: dinov3_unet_multitask
+  - type: mambana_unet_multitask
     name: all_datasets
-    model_path: ../data/Classification_Agent/weights/all_datasets/dino_unet_train_all_datasets_epoch_40.pth
+    model_path: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     use_tirads: false
   agent:
     enable_agent: false

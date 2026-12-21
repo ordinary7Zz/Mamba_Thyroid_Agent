@@ -36,7 +36,7 @@ def build_cls_model(cfg: dict) -> BaseClassificationModel:
     Raises:
         ValueError: type 未注册。
     """
-    type_name = cfg.get("type", "dinov3_unet_multitask")
+    type_name = cfg.get("type", "mambana_unet_multitask")
     if type_name not in CLS_MODEL_REGISTRY:
         available = list(CLS_MODEL_REGISTRY.keys())
         raise ValueError(f"未知的分类模型类型: '{type_name}'. 可用: {available}")

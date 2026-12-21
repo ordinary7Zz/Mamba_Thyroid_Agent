@@ -10,29 +10,29 @@ shared:
     enable_thinking: false
 segmentation:
   models:
-  - type: dinov3_unet
+  - type: mambana_unet
     name: all_datasets
-    model_path: ../data/Segmentation_Agent/weights/all_datasets/dino_unet_train_all_datasets_epoch_40.pth
+    model_path: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     input_size: [224, 224]
     threshold: 0.5
-  - type: dinov3_unet
+  - type: mambana_unet
     name: TN3K
-    model_path: ../data/Segmentation_Agent/weights/TN3K/dino_unet_train_TN3K_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/TN3K/mambana_multitask.pth
     input_size: [224, 224]
     threshold: 0.5
-  - type: dinov3_unet
+  - type: mambana_unet
     name: ThyroidXL
-    model_path: ../data/Segmentation_Agent/weights/ThyroidXL/dino_unet_train_ThyroidXL_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/ThyroidXL/mambana_multitask.pth
     input_size: [224, 224]
     threshold: 0.5
-  - type: dinov3_unet
+  - type: mambana_unet
     name: PKTN_comprehensive
-    model_path: ../data/Segmentation_Agent/weights/PKTN_comprehensive/dino_unet_train_PKTN_comprehensive_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/PKTN_comprehensive/mambana_multitask.pth
     input_size: [224, 224]
     threshold: 0.5
-  - type: dinov3_unet
+  - type: mambana_unet
     name: TN5K
-    model_path: ../data/Segmentation_Agent/weights/TN5K/dino_unet_train_TN5K_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/TN5K/mambana_multitask.pth
     input_size: [224, 224]
     threshold: 0.5
   agent:

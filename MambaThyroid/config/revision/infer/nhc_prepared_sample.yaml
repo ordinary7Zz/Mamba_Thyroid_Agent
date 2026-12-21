@@ -32,13 +32,13 @@ labels:
 
 weights:
   gland:
-    dinov3_unet: ./infer_dinov3_unet/checkpoints/TGVideo/dino_unet_train_TGVideo_epoch_30.pth
+    mambana_unet: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     medsam2: ./infer_medsam2/checkpoints/TGVideo/checkpoint_10.pt
     medsegx: ./infer_medsegx/checkpoints/TGVideo/checkpoint_epoch_29.pth
     transunet: ./infer_transunet/checkpoints/TGVideo/epoch_49.pth
     ultrafedfm: ./infer_ultrafedfm/checkpoints/epoch_bestDice.pth
   nodule:
-    dinov3_unet: ./infer_dinov3_unet/checkpoints/Nodule/dino_unet_train_dataset_4_epoch_50.pth
+    mambana_unet: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     medsam2: ./infer_medsam2/checkpoints/Nodule/checkpoint_15.pt
     medsegx: ./infer_medsegx/checkpoints/Nodule/model_best.pth
     transunet: ./infer_transunet/checkpoints/Nodule/epoch_49.pth
@@ -47,13 +47,13 @@ weights:
     biomedclip: ./infer_biomedclip/checkpoints/BM_2cls/best_model.pth
     medsiglip: ./infer_medsiglip/checkpoints/BM_2cls/best_model.pt
     ultrafedfm: ./infer_ultrafedfm/checkpoints/checkpoint-best_auroc.pth
-    dinov3_unet_multitask: ./infer_dinov3_unet_multitask/checkpoints/BM_2cls/dino_unet_gamtl_train_multitask_dataset_3_epoch_50.pth
+    mambana_unet_multitask: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     autogluon: ./infer_autogluon/checkpoints/binary
   tirads:
     biomedclip: ./infer_biomedclip/checkpoints/TIRADS_5cls/best_model.pth
     medsiglip: ./infer_medsiglip/checkpoints/TIRADS_5cls/best_model.pt
     ultrafedfm: ./infer_ultrafedfm/checkpoints/checkpoint-best_auroc.pth
-    dinov3_unet_multitask: ./infer_dinov3_unet_multitask/checkpoints/TIRADS_5cls/dino_unet_train_TIRADS_Cine-Clip_epoch_50.pth
+    mambana_unet_multitask: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     autogluon: ./infer_autogluon/checkpoints/tirads
 
 pretrained:
@@ -73,6 +73,6 @@ pretrained_weights:
 
 output_root: ./results/nhc_prepared_sample
 save_masks: true
-use_dino_mask_for_cls: nodule/dinov3_unet
+use_dino_mask_for_cls: nodule/mambana_unet
 device: cuda
 n_bootstrap: 2000

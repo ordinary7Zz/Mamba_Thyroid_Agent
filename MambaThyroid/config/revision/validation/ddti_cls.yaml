@@ -14,21 +14,21 @@ segmentation:
     enable_agent: false
 classification:
   models:
-  - type: dinov3_unet_multitask
+  - type: mambana_unet_multitask
     name: all_datasets
-    model_path: ../data/Classification_Agent/weights/all_datasets/dino_unet_train_all_datasets_epoch_40.pth
+    model_path: ../data/MambaThyroid/weights/all_datasets/mambana_multitask.pth
     use_tirads: false
-  - type: dinov3_unet_multitask
+  - type: mambana_unet_multitask
     name: TN3K
-    model_path: ../data/Classification_Agent/weights/TN3K/dino_unet_train_multitask_TN3K_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/TN3K/mambana_multitask.pth
     use_tirads: false
-  - type: dinov3_unet_multitask
+  - type: mambana_unet_multitask
     name: TN5K
-    model_path: ../data/Classification_Agent/weights/TN5K/dino_unet_train_multitask_TN5K_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/TN5K/mambana_multitask.pth
     use_tirads: false
-  - type: dinov3_unet_multitask
+  - type: mambana_unet_multitask
     name: ThyroidXL
-    model_path: ../data/Classification_Agent/weights/ThyroidXL/dino_unet_train_multitask_ThyroidXL_epoch_50.pth
+    model_path: ../data/MambaThyroid/weights/ThyroidXL/mambana_multitask.pth
     use_tirads: false
   agent:
     enable_agent: false
