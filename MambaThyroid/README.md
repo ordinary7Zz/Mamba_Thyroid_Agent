@@ -1,77 +1,86 @@
 # MambaThyroid
 
-**独立子项目**：甲状腺超声 **方案 B** 双任务网络（MambaNA 编码 + 金字塔分割解码 + 四 stage 分类融合）、训练与推理。
+**本仓库唯一主工程**：代码架构均在此目录；仓库根下的 `MambaNA/`、`ThyroidCascadeAgent/` 仅供参考，不作为运行依赖。数据权重使用上级 `../data/`（见根目录 [`data/README.md`](../data/README.md)）。
 
-- `MambaNA/`：仅作依赖（ASSM 实现来源），不在此目录改结构  
-- `ThyroidCascadeAgent/`：**不修改**；需要级联时通过本目录的 `scripts/run_cascade.py` 在运行时注册专家  
-
-## 目录结构（完整架构在本仓）
+## 目录地图
 
 ```text
 MambaThyroid/
-├── mambathyroid/
-│   ├── models/          # encoder、decoder、MambaNA_UNet_MULTITASK
-│   ├── inference/       # 原生专家 Seg/Cls + SegPrediction/ClsPrediction
-│   └── integration/     # 可选：接入 Thyroid 工厂（非架构代码）
-├── train/               # 训练
-├── scripts/
-│   ├── run_infer.py     # 单图推理（不依赖 Thyroid）
-│   └── run_cascade.py   # 级联入口（动态注册 + 调用 run_pipeline）
-├── config/
-└── tests/
+├── mambathyroid/              # 甲状腺 Mamba 双任务（方案 B）
+│   ├── backbone/              # 内嵌 MambaNA 主干（mambana_arch.py + ASSM）
+│   ├── models/                # MambaNA_UNet_MULTITASK
+│   └── inference/             # 单模型推理 API
+├── mamba_sr/                  # 完整 MambaNA 超分代码副本（原 MambaNA/ 树）
+├── segmentation/              # 级联分割专家 + Agent（自包含副本）
+├── classification/            # 级联分类专家 + Agent
+├── pipeline/                  # Phase 1–5 编排
+├── radiomics_judge/           # GT radiomics 裁判
+├── routing/                   # 路由策略
+├── shared/                    # IO、LLM、DINO/Mamba 网络定义
+├── config/                    # 队列与 revision 配置
+├── scripts/                   # revision / 批量实验脚本
+├── tests/
+├── train/                     # Mamba 双任务训练
+├── run_pipeline.py            # 级联入口
+├── run_seg.py / run_cls.py
+└── requirements.txt
 ```
 
-## 方案 B
+## 方案 B（双任务）
 
 | 支路 | 实现 |
 |------|------|
-| 分割 | `MambaNAEncoder` 末层特征 → DINO 式合成金字塔 `Up` 解码 |
-| 分类 | 每个 ASSB stage 的空间特征 → 层注意力 + BM / TI-RADS 头 |
+| 分割 | 末层 Mamba 特征 + 合成金字塔 UNet 解码 |
+| 分类 | 4×ASSB stage 特征融合 + BM / TI-RADS 头 |
 
-## 安装
+级联中注册类型：`mambana_unet`、`mambana_unet_multitask`（见 `segmentation/mambana_unet_model.py`）。
 
-```bash
-cd ../MambaNA && pip install -e .
-cd ../MambaThyroid && pip install -e ".[train]"
-```
-
-## 单独使用 MambaThyroid（推荐先跑通）
-
-```bash
-python scripts/run_infer.py \
-  --image /path/to/us.png \
-  --checkpoint output/checkpoints/mambana_multitask_last.pth \
-  --out-dir output/infer_one
-```
-
-或在代码中：
-
-```python
-from mambathyroid.inference import MambaThyroidSegmentationExpert, MambaThyroidClassificationExpert
-```
-
-## 接入 ThyroidCascadeAgent 级联
-
-1. 合并 `config/integration_snippet.yaml` 中的 `segmentation.models` / `classification.models` 到 Thyroid 的 config（`type: mambana_unet` / `mambana_unet_multitask`）。  
-2. **不要**在 Thyroid 仓库里加模型文件；用本仓入口：
+## 安装与运行
 
 ```bash
 cd MambaThyroid
-python scripts/run_cascade.py --config config/integration_snippet.yaml
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
 ```
 
-`run_cascade.py` 会 `register_thyroid_cascade_models()`，把本仓 `inference/*` 包装成 Thyroid 的 `BaseSegmentationModel` / `BaseClassificationModel`。
-
-## 训练
+**单图推理（仅 Mamba 双任务）**
 
 ```bash
-python train/train_multitask.py --epochs 1 --output output/checkpoints
+python scripts/run_infer.py --image /path/to.png --checkpoint weights/mambana.pth
 ```
 
-（数据管线待接 `../data/ThyroidAgent/train_val_test/`。）
+**完整级联（本目录内 pipeline，无需 ../ThyroidCascadeAgent）**
+
+```bash
+export DASHSCOPE_API_KEY=...   # 若 enable_agent: true
+python run_pipeline.py --config config/config_test.yaml
+```
+
+**训练双任务**
+
+```bash
+python train/train_multitask.py --output output/checkpoints
+```
+
+**MambaNA 超分（使用内嵌 `mamba_sr/`）**
+
+```bash
+cd mamba_sr && pip install -e . && python basicsr/train.py -opt options/train/BTMRI/MambaNA_BTMRI_x2.yml
+```
+
+## 与仓库根目录的关系
+
+| 根目录路径 | 说明 |
+|------------|------|
+| `MambaThyroid/`（本目录） | **全部可运行架构与代码** |
+| `../data/` | 数据与权重占位 |
+| `../MambaNA/` | 仅**参考**；等效实现见 `mamba_sr/`、`mambathyroid/backbone/` |
+| `../ThyroidCascadeAgent/` | 仅**参考**；等效实现见本目录 `segmentation/`、`pipeline/` 等 |
 
 ## 测试
 
 ```bash
-PYTHONPATH=".:../MambaNA" python tests/test_forward_shapes.py
+pip install -e .
+python tests/test_forward_shapes.py
 ```

@@ -1,16 +1,10 @@
-"""Smoke test for scheme B multitask shapes (requires MambaNA on PYTHONPATH / basicsr)."""
+"""Smoke test: scheme B multitask output shapes."""
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "MambaNA"))
-
-from mambathyroid import MambaNA_UNet_MULTITASK  # noqa: E402
+from mambathyroid import MambaNA_UNet_MULTITASK
 
 
 def test_multitask_forward_shapes():
@@ -22,3 +16,8 @@ def test_multitask_forward_shapes():
     assert seg.shape == (2, 1, 224, 224), seg.shape
     assert bm.shape == (2, 1), bm.shape
     assert tr.shape == (2, 5), tr.shape
+
+
+if __name__ == "__main__":
+    test_multitask_forward_shapes()
+    print("ok")

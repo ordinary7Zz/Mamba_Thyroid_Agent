@@ -5,8 +5,8 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 
-from basicsr.archs.MambaNA_arch import ASSB, PatchEmbed, PatchUnEmbed, window_partition
-from basicsr.archs.arch_util import trunc_normal_
+from mambathyroid.backbone import ASSB, PatchEmbed, PatchUnEmbed, window_partition
+from mambathyroid.backbone.arch_util import trunc_normal_
 
 
 class MambaNAEncoder(nn.Module):

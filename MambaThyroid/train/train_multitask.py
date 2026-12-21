@@ -9,17 +9,10 @@ Install: pip install -e ../MambaNA && pip install -e .
 from __future__ import annotations
 
 import argparse
-import sys
-from pathlib import Path
-
 import torch
 import torch.nn.functional as F
-from torch import nn
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "MambaNA"))
-
-from mambathyroid import MambaNA_UNet_MULTITASK  # noqa: E402
+from mambathyroid import MambaNA_UNet_MULTITASK
 
 
 def dice_loss(logits: torch.Tensor, target: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:

@@ -1,5 +1,5 @@
-# Merge pipeline.data / radiomics_judge from Thyroid config_test.yaml as needed.
-# Run: python scripts/run_cascade.py --config config/integration_snippet.yaml
+# Merge pipeline.data from config/config_test.yaml as needed.
+# Run from MambaThyroid root: python run_pipeline.py --config config/integration_snippet.yaml
 
 segmentation:
   models:
