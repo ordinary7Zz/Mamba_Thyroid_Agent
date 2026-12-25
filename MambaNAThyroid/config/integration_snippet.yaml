@@ -1,0 +1,32 @@
+# Merge pipeline.data from config/config_test.yaml as needed.
+# Run from MambaNAThyroid root: python run_pipeline.py --config config/integration_snippet.yaml
+
+segmentation:
+  models:
+    - type: mambana_unet
+      name: mambana_all_datasets
+      model_path: ../data/MambaNAThyroid/weights/mambana_multitask_last.pth
+      input_size: [224, 224]
+      threshold: 0.5
+      mamba_normalize: true
+      embed_dim: 48
+      # MambaNA optional blocks (no code change); NAT2D requires: pip install natten
+      attention_block: null       # null | Swin | NAT2D
+      channel_attention: null     # null | MSCA
+
+classification:
+  models:
+    - type: mambana_unet_multitask
+      name: mambana_all_datasets
+      model_path: ../data/MambaNAThyroid/weights/mambana_multitask_last.pth
+      use_tirads: false
+      input_size: [224, 224]
+      mamba_normalize: true
+      embed_dim: 48
+      attention_block: null
+      channel_attention: null
+      voting_weight: 0.0  # fill after validation AUROC
+
+# Example: match mamba_sr BTMRI x2 (NAT + MSCA)
+#   attention_block: NAT2D
+#   channel_attention: MSCA

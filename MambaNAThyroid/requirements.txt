@@ -1,0 +1,26 @@
+# MambaNAThyroid: full stack (thyroid multitask + cascade + MambaNA SR copy)
+# Python >= 3.9
+
+torch>=2.0
+torchvision
+einops
+mamba-ssm
+numpy
+opencv-python
+Pillow
+pyyaml
+tqdm
+scipy
+openai>=1.0
+autogluon.tabular>=1.0
+SimpleITK
+pyradiomics
+scikit-learn
+joblib
+pandas
+
+# Optional experts in cascade configs
+timm
+# natten  # MambaNA NAT2D
+# segmentation-models-pytorch
+# open_clip_torch

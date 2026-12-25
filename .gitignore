@@ -14,6 +14,7 @@ venv/
 experiments/
 results/
 tb_logger/
+logs/
 output/
 AutogluonModels/
 
@@ -22,3 +23,6 @@ AutogluonModels/
 # Local data & weights (keep template README only)
 data/**
 !data/README.md
+
+# Paper/thesis docs (separate repo: mamba_thyroid_agent_paper)
+docs/
